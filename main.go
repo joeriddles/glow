@@ -15,6 +15,7 @@ import (
 
 	"github.com/caarlos0/env/v11"
 	"github.com/charmbracelet/glamour"
+	"github.com/charmbracelet/glamour/ansi"
 	"github.com/charmbracelet/glamour/styles"
 	"github.com/charmbracelet/glow/v2/ui"
 	"github.com/charmbracelet/glow/v2/utils"
@@ -295,6 +296,7 @@ func executeCLI(cmd *cobra.Command, src *source, w io.Writer) error {
 		glamour.WithWordWrap(int(width)), //nolint:gosec
 		glamour.WithBaseURL(baseURL),
 		glamour.WithPreservedNewLines(),
+		glamour.WithLinkStyler(ansi.TextLinkStyler),
 	)
 	if err != nil {
 		return fmt.Errorf("unable to create renderer: %w", err)
